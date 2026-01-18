@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Tracker</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f0f0f0; }
+        .box { background: white; padding: 20px; border-radius: 10px; display: inline-block; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        button { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Location Tracker</h1>
+        <button onclick="getLocation()">Check My Location</button>
+        <div id="out"></div>
+    </div>
+
+    <script>
+        function getLocation() {
+            var out = document.getElementById("out");
+            if (!navigator.geolocation) { out.innerHTML = "Browser support nahi karta"; return; }
+            out.innerHTML = "Dost, permission 'Allow' karein...";
+            navigator.geolocation.getCurrentPosition(function(pos) {
+                out.innerHTML = "Lat: " + pos.coords.latitude + "<br>Long: " + pos.coords.longitude + 
+                "<br><a href='https://www.google.com/maps?q=" + pos.coords.latitude + "," + pos.coords.longitude + "' target='_blank'>Google Maps par dekhein</a>";
+            }, function() { out.innerHTML = "Permission nahi mili!"; });
+        }
+    </script>
+</body>
+</html>
